@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新北市雙溪國小 114 學年度五年級數學 SLC 課堂研究分析報告</title>
+  <style>
+    :root {
+      --bg-color: #EEF2EB;
+      --title-color: #23412D;
+      --text-color: #4B504B;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      font-family: 'Microsoft JhengHei', -apple-system, sans-serif;
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .slides-container {
+      position: relative;
+      width: 90vw;
+      max-width: 1200px;
+      height: 80vh;
+      min-height: 520px;
+      max-height: 720px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      padding: 30px 40px 80px 40px;
+      box-sizing: border-box;
+      overflow-y: auto;
+    }
+    .slide.active {
+      display: flex;
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-layout {
+      display: flex;
+      width: 100%;
+      gap: 32px;
+      align-items: center;
+      margin: auto;
+    }
+    .slide-text {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .slide-text h2 {
+      color: var(--title-color);
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: clamp(28px, 3.2vw, 38px);
+      line-height: 1.35;
+      border-left: 5px solid var(--title-color);
+      padding-left: 14px;
+    }
+    .slide-text ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .slide-text li {
+      font-size: clamp(18px, 1.8vw, 24px);
+      line-height: 1.6;
+      margin-bottom: 10px;
+      list-style-type: square;
+    }
+    .slide-image {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 340px;
+    }
+    .slide-image img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      object-fit: cover;
+      aspect-ratio: 1;
+    }
+    .controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      z-index: 10;
+      box-sizing: border-box;
+    }
+    .btn {
+      background: var(--title-color);
+      color: var(--bg-color);
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .progress-bar-container {
+      flex: 1;
+      height: 8px;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+      margin: 0 40px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--title-color);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .slide-counter {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--text-color);
+      min-width: 60px;
+      text-align: right;
+    }
+    @media (max-width: 768px) {
+      body {
+        overflow-y: auto;
+        padding: 10px 0;
+      }
+      .slides-container {
+        width: 95vw;
+        height: calc(100dvh - 30px);
+        height: calc(100vh - 30px);
+        min-height: unset;
+        max-height: unset;
+        overflow: hidden;
+      }
+      .slide {
+        padding: 20px;
+        overflow-y: auto;
+        min-height: 0;
+      }
+      .slide-layout {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+        height: auto;
+      }
+      .slide-text {
+        flex: none;
+        width: 100%;
+      }
+      .slide-image {
+        flex: none;
+        width: 100%;
+        height: auto;
+      }
+      .slide-text h2 {
+        font-size: 28px;
+        margin-bottom: 12px;
+      }
+      .slide-text li {
+        font-size: 20px;
+        line-height: 1.6;
+        margin-bottom: 8px;
+      }
+      .slide-image {
+        width: 100%;
+        margin-top: 10px;
+      }
+      .slide-image img {
+        max-height: 180px;
+        width: auto;
+        aspect-ratio: auto;
+      }
+      #slide-1 .slide-image img {
+        max-width: 90%;
+        max-height: 180px;
+      }
+      .controls {
+        padding: 15px 20px;
+      }
+      .btn {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+      .progress-bar-container {
+        margin: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slides-container">
+
+    <section class="slide" id="slide-1">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>新北市雙溪國小 114 學年度五年級數學 SLC 課堂研究分析報告</h2>
+          <ul>
+
+          </ul>
+        </div>
+        <div class="slide-image">
+          <img src="./images/slide_1.png" alt="Slide 1 Illustration">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-2">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>觀課脈絡與單元課程設計架構</h2>
+          <ul>
+          <li>授課對象與時間：新北市雙溪國小五年乙班（共 12 位學生），115 年 6 月 3 日公開課第 7 節（時間：9:30-10:10）。</li>
+          <li>授課教師與單元：王文瑾老師，授課單元為康軒版第九單元《時間的乘除》（共 7 節，本課為第 7 節綜合應用）。</li>
+          <li>核心素養對應：落實 12 年國教數-E-A1 (具備主動學習態度)、數-E-A2 (算術操作與空間邏輯)、數-E-B1 (數學語言表達與轉換)、數-E-C2 (團隊合作與尊重大眾態度)。</li>
+          <li>單元發展脈絡：銜接四五上「時分秒單名數加減與時刻計算」，本單元核心在於「時間的分數與小數單位換算」及「複名數時間乘除」，並向下延伸至六年級「速率」概念。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-3">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>SLC 核心哲學：公共性、民主性與卓越性之實踐</h2>
+          <ul>
+          <li>公共性 (Publicness)：將教室打造為開放、透明且彼此信任的探究場所，觀課教師入班進行近距離微觀觀察，學生自然投入學習。</li>
+          <li>民主性 (Democracy)：不以班上少數數學優勢學生為單向指導者，強調「人人皆有思考與發言權」，課堂營造溫和安心的錯誤除魅氛圍。</li>
+          <li>卓越性 (Excellence)：超越傳統筆算精熟，透過設計高認知挑戰（High Cognitive Demand）的 Jump 題情境，引發跨概念連結與伸縮跳躍。</li>
+          <li>安心對話氛圍：教師適時退後，提供充足的個人思考與小組討論時間，促進同儕間相互傾聽與平等對話。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-4">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>學習三條件分析：與學科、同儕、自我的對話</h2>
+          <ul>
+          <li>與學科本質的對話：深入理解時間 60 進位（分/秒）與 24 進位（日/時）非十進位制的結構本質，克服小數與分數直覺干擾。</li>
+          <li>與同儕的同伴學習：透過 3-4 人異質小組協同探究，組員間非「教導者」與「被教者」，而是相互聆聽、覆核與共構思考的夥伴。</li>
+          <li>與自我的伸縮跳躍：學生從習慣的單向計算，跳躍至同時考慮「時間限制（4 小時）、設施運算密語、跨區/區內移動時間與 CP 值最佳化」的綜合決策。</li>
+          </ul>
+        </div>
+        <div class="slide-image">
+          <img src="./images/slide_4.png" alt="Slide 4 Illustration">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-5">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>Jump 題設計亮點：快樂九族大作戰—部落的時間魔法師</h2>
+          <ul>
+          <li>真實情境連結：緊扣即將到來的畢業旅行情境，規劃九族文化村行程，讓抽象數學概念轉化為具備生活溫度的決策工具。</li>
+          <li>多約束條件限制：限定 13:00 文化廣場出發，17:00 抵達（需提早 10 分鐘 16:50 集合），總遊玩時間包含：移動時間（跨區 10 分、區內 5 分、重複遊玩+1 分）。</li>
+          <li>解咒密語多元表徵：設施耗時涵蓋秒數（300 秒）、分數（1/20 小時）、小數（3.2 分鐘、6.4 分鐘）與連玩多次總時長，極具認知張力。</li>
+          <li>必玩任務規範：要求至少包含西班牙海岸與阿拉丁廣場各 1 項設施，促使小組進行路徑規劃與時間分配的動態平衡。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-6">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>課堂實況描述 (I)：時間密語解碼與單位換算表現</h2>
+          <ul>
+          <li>密語解題流暢度：多數小組能快速將 300 秒轉換為 5 分鐘、1/20 小時轉換為 3 分鐘（60 × 1/20）、1/12 小時轉換為 5 分鐘。</li>
+          <li>小數與分數混淆點：在處理 3.2 分鐘時，有學生初步直覺誤認為 3 分 20 秒，經同儕提問「0.2 分鐘是幾秒？」後，修正為 0.2 × 60 = 12 秒（即 3 分 12 秒）。</li>
+          <li>連玩多次除法換算：處理「轉轉車連玩 3 趟花 17 分（含移動）」時，小組成功推算出每趟淨時間與移動扣除邏輯。</li>
+          <li>解題策略多樣性：部分學生習慣先全部化為最小單位「分/秒」進行計算，部分學生則維持分數小數混和表徵，展現多元思考。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-7">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>課堂實況描述 (II)：異質小組的合作與位址互動模式</h2>
+          <ul>
+          <li>第一組互動態樣：進度最快，率先完成所有設施換算與行程規劃。游依婷 (A) 與江層騰 (C) 互動密切，但觀察指出 3 人共享 1 張學習單時，陳廷銘 (B) 偶有邊緣化現象。</li>
+          <li>第二組互動態樣：陳維萱 (A) 展現極佳領導力，吳晨瑋 (B) 思路清晰細心引導，連翊凱 (C) 在同儕帶領下積極參與，全組校對完整，互動最為均衡。</li>
+          <li>第三組互動態樣：詹悅麒 (A)、許博泓 (C)、梁頤浤 (B) 討論熱烈，許博泓提出不同解法，組內針對「跨區移動 10 分鐘是否重覆計算」產生精彩辯論與自我修正。</li>
+          <li>發言與傾聽習慣：教師穿梭各組少干預，促進學生產生「你剛剛那樣算是什麼意思？」的相互詢問習慣。</li>
+          </ul>
+        </div>
+        <div class="slide-image">
+          <img src="./images/slide_7.png" alt="Slide 7 Illustration">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-8">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>觀課詮釋 (I)：十進位習慣干擾與 60/24 進位結構建立</h2>
+          <ul>
+          <li>認知迷思根源：學生日常深受十進位運算制約，面對 0.5 小時、0.25 小時或 0.4 分鐘時，大腦易自動對應至 50 分、25 分或 4 秒。</li>
+          <li>表徵轉換的內化：課堂中學生透過「畫雙層數線」與「分母化為 60/24 的等值分數」，逐步建立以 60 為基準的計數結構感。</li>
+          <li>除法餘數單位轉換：複名數除法中「大單位餘數化為小單位」的自動化能力已建構，但在高壓 Jump 題中仍需專注力支持。</li>
+          <li>概念圖式重構：透過解咒密語的實踐，學生體會到「分數小數不只是數字，更是時間量感與比例關係的紀錄方式」。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-9">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>觀課詮釋 (II)：空間移動約束與行程規劃決策脈絡</h2>
+          <ul>
+          <li>認知負荷分析：本課雙重任務疊加—「第一層：時間單位密語換算」與「第二層：時空地圖路徑規劃」。</li>
+          <li>行程規劃的瓶頸：部分小組在花費大量時間完成 13 個設施密語解碼後，留給「最適路徑與 CP 值決策」的時間相對受限。</li>
+          <li>空間與時間的交織：學生需要同步思考「地理位置距離（跨區/區內）」與「時刻點推算（13:00 至 16:50）」，呈現極具挑戰的真實解決問題能力。</li>
+          <li>開放性答案的價值：由於沒有唯一標準答案，激發小組對於「玩更多次熱門設施」vs「跨更多區域探索」的策略性價值討論。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-10">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>微觀學習動態與焦點學生學習畫像</h2>
+          <ul>
+          <li>焦點學生 阿瑾（聽障/語障）：圖畫與空間理解力強，但在多小組競速討論時口語輸出較被動。同儕適時提供視覺學習單與筆記共享，展現溫暖包容。</li>
+          <li>焦點學生 維萱（高能力與追求完美）：文字深層理解力極高，能主動扣合題旨並提醒組員「16:50 必須抵達集合點」，是組內的思考核心與品質掌控者。</li>
+          <li>焦點學生 博泓與顯潔（需要同儕支架者）：博泓在同儕詹悅麒的對話激發下，勇於提出異議並修正錯誤；顯潔在二組同儕同行下克服「停筆/裝懂」習慣，實質完成運算。</li>
+          <li>學習動機與成就感：任務的情境感有效化解傳統數學解題的枯燥感，全班 12 位學生均全程高度投入。</li>
+          </ul>
+        </div>
+        <div class="slide-image">
+          <img src="./images/slide_10.png" alt="Slide 10 Illustration">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-11">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>觀課反思 (I)：資訊密度、計算負擔與策略探究深度平衡</h2>
+          <ul>
+          <li>題目資訊過載審視：全單 13 項設施密語 + 移動規則 + 時間限制，導致前 20 分鐘集中在繁重的基礎換算，略微擠壓後續的策略發表時間。</li>
+          <li>計算 vs 決策的權衡：觀課教師一致讚賞教案設計之美，但也建議：「是否可精簡密語題數至 6-8 題，或將部分基礎換算置於課前預習？」</li>
+          <li>Jump 題核心精神回歸：Jump 題的精髓在於「促進高階概念跳躍」，應避免學生陷入過度疲憊的重複性繁瑣筆算中。</li>
+          <li>全班發表與彙整交流：受限於時間，各組行程規劃成果在最後階段的全班分享與跨組質疑辯論可再更加深化。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-12">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>觀課反思 (II)：科技輔助、AI 導入與協同學習機制的優化建議</h2>
+          <ul>
+          <li>平板與 AI 工具導入：建議未來引入平板 Canva / 互動地圖或 AI 輔助檢核（如學生輸入算式，AI 即時反饋換算正確性），讓小組能快速通過第一層計算，直達第二層行程決策。</li>
+          <li>一組 3 人學習單分工機制：針對 3 人 1 張學習單可能產生的「邊緣化」隱患，可設計明確的社群角色（如：時間紀錄員、地圖領航員、計算檢核員），確保人人有事做。</li>
+          <li>座位與桌椅擺設微調：維持 3 人圍坐的傾聽視線，調整學習單置中角度，強化「相互傾聽」的肢體語言與眼神接觸。</li>
+          <li>教師提問與退後策略：王老師課堂提問精準、眼神溫暖，未來可進一步減少指令式說明，多使用「你怎麼知道？」「大家覺得呢？」引導學生互為教師。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-13">
+      <div class="slide-layout">
+        <div class="slide-text">
+          <h2>總結與展望：打造具備高思考力與溫暖聆聽的數學學習共同體</h2>
+          <ul>
+          <li>課例研究成就：本節公開課完整展現了新北市雙溪國小在素養導向與學習共同體深耕的豐碩成果，兼具教學情境美感與數學思維深度。</li>
+          <li>學生學習蛻變：五年乙班學生在探究中展現了不懼困難、積極協同、相互尊重與包容的優質學習品質。</li>
+          <li>未來推廣價值：將「時間乘除」與「畢業旅行行程規劃」相結合的 Jump 題範例，為全台小學高年級數學跨領域素養教學樹立了極佳典範。</li>
+          <li>教師專業成長：透過「描述-詮釋-反思」的微觀觀課分析，為參與研討的每位教師提供了豐富的課堂觀察視角與教學創新靈感。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Navigation Controls -->
+    <div class="controls">
+      <button class="btn" id="prev-btn" onclick="changeSlide(-1)">上一頁</button>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <button class="btn" id="next-btn" onclick="changeSlide(1)">下一頁</button>
+      <span class="slide-counter" id="slide-counter">1 / 13</span>
+    </div>
+  </div>
+
+  <script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const slideCounter = document.getElementById('slide-counter');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      
+      currentSlideIndex = index;
+      
+      // Update buttons
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === totalSlides - 1;
+      
+      // Update progress bar
+      const progressPercent = ((index + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+      
+      // Update counter
+      slideCounter.innerText = `${index + 1} / ${totalSlides}`;
+    }
+
+    function changeSlide(direction) {
+      let targetIndex = currentSlideIndex + direction;
+      if (targetIndex >= 0 && targetIndex < totalSlides) {
+        showSlide(targetIndex);
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        changeSlide(-1);
+      }
+    });
+
+    // Touch Swipe Navigation for Mobile
+    let touchstartX = 0;
+    let touchendX = 0;
+    let touchstartY = 0;
+    let touchendY = 0;
+    
+    const container = document.querySelector('.slides-container');
+    
+    container.addEventListener('touchstart', (e) => {
+      touchstartX = e.changedTouches[0].screenX;
+      touchstartY = e.changedTouches[0].screenY;
+    }, {passive: true});
+    
+    container.addEventListener('touchend', (e) => {
+      touchendX = e.changedTouches[0].screenX;
+      touchendY = e.changedTouches[0].screenY;
+      handleSwipe();
+    }, {passive: true});
+    
+    function handleSwipe() {
+      const diffX = touchendX - touchstartX;
+      const diffY = touchendY - touchstartY;
+      // Swipe threshold is 50px, horizontal must be larger than vertical
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+        if (diffX > 0) {
+          changeSlide(-1); // Swipe right -> previous slide
+        } else {
+          changeSlide(1);  // Swipe left -> next slide
+        }
+      }
+    }
+
+    // Initialize first slide
+    showSlide(0);
+  </script>
+</body>
+</html>
